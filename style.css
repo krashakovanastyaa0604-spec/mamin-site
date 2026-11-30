@@ -87,7 +87,10 @@ header nav a:hover{color:var(--ink)}
 
 .pricing-intro {
   color: var(--muted);
-  margin-bottom: 24px;
+  margin: 0 0 8px;
+}
+.pricing-intro + .pricing-intro {
+  margin-bottom: 20px;
 }
 
 .pricing-grid {
