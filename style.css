@@ -137,10 +137,32 @@ header nav a:hover{color:var(--ink)}
 .steps span{color:var(--muted)}
 
 /* proof */
-.proof{background:var(--accent);color:var(--accent-ink);border-radius:32px;padding:40px 24px}
+.proof{
+  background:color-mix(in srgb, var(--sage) 55%, var(--surface));
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:32px;
+  padding:40px 24px;
+}
+.proof-btn{
+  display:flex;
+  width:fit-content;
+  margin:32px auto 0;
+  color:var(--accent);
+  border-color:var(--accent);
+}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.stats div b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(40px,8vw,60px);line-height:1}
-.stats div span{font-size:15px;opacity:.85}
+.stats div b{
+  display:block;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(40px,8vw,60px);
+  line-height:1;
+  color:var(--accent);
+}
+.stats div span{
+  font-size:15px;
+  color:var(--muted);
+}
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .reviews{display:grid;gap:14px;margin-top:28px}
 .review{background:var(--surface);color:var(--ink);border-radius:20px;padding:22px 24px;border:1px dashed var(--muted)}
@@ -328,3 +350,21 @@ header nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid 
 .faq .answer p { margin: 0 0 10px; }
 .faq .answer p:last-child { margin-bottom: 0; }
 .faq .answer a { color: var(--accent); font-weight: 700; }
+
+/*Переход с форматов съемок на главной на соответсвующие разделы в портфолио*/
+.card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.card-link:hover { opacity: .92; }
+
+.card-link .pic img {
+  transition: transform .35s ease;
+}
+
+.card-link:hover .pic img {
+  transform: scale(1.05);
+}
