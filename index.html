@@ -15,23 +15,28 @@
 <body>
 <div class="wrap">
   <header>
-    <a class="logo" href="#top">Юля Краш</a>
-    <nav aria-label="Разделы">
-      <a href="#sessions">Съёмки</a>
-      <a href="#pricing">Стоимость</a>
-      <a href="#process">Как проходит</a>
+    <a class="logo" href="index.html">Юля Краш</a>
+
+    <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="index.html#sessions">Съёмки</a>
+      <a href="index.html#pricing">Стоимость</a>
       <a href="portfolio.html">Портфолио</a>
       <a href="reviews.html">Отзывы</a>
       <a href="faq.html">Вопросы</a>
-      <a href="#contact">Контакты</a>
+      <a href="index.html#contact">Контакты</a>
     </nav>
-  </header>
+</header>
 
   <main id="top">
     <div class="hero">
       <div>
-        <h1>Семейный фотограф в Казани</h1>
-        <p>Снимаю семьи, детей, беременных и новорождённых. Вы приходите на съёмку, а локацию, образы и идеи я беру на себя.</p>
+        <h1>Фотограф в Казани</h1>
+        <p>Снимаю честные женские портреты, семейные истории. Вы приходите на съёмку, а локацию, образы и идеи я беру на себя.</p>
         <div class="cta-row">
           <a class="btn" href="#contact">Записаться на съёмку</a>
           <a class="btn ghost" href="#sessions">Посмотреть форматы</a>
@@ -47,7 +52,7 @@
       <p class="lead">Эти сомнения я слышу чаще всего. Вот как я их решаю.</p>
       <div class="worries">
         <div class="worry"><b>Нет идей</b><span>Расскажите, что хотите поснимать, а я уже придумаю для вас идею, подберу под неё локацию.</span></div>
-        <div class="worry"><b>Нечего надеть</b><span>В 98% случаев мы подбираем образы из вашего гардероба. Я помогу собрать даже большую семью. А если чего-то не хватает могу предоставить из своего гардероба.</span></div>
+        <div class="worry"><b>Нечего надеть</b><span>В 98% случаев мы подбираем образы из вашего гардероба. Я помогу собрать даже большую семью. А если чего-то не хватает могу предоставить одежду из своего гардероба.</span></div>
         <div class="worry"><b>Я не умею позировать</b><span>Да и не нужно. Я помогу жить в кадре и буду ловить самые лучшие моменты на фото.</span></div>
         
     </section>
@@ -81,7 +86,7 @@
     Выберите подходящий пакет. Все пакеты доступны для любого формата съёмки.
   </p>
   <p class="pricing-intro">
-    Срок отдачи фотографий 14 дней. После съёмки в течение 24 часов получите 6 кадров сразу.
+    Срок отдачи фотографий 14 дней. Первые 6 кадров в течение 24 часов после съёмки.
   </p>
 
   <div class="pricing-grid">
@@ -140,7 +145,7 @@
       <p class="lead">Четыре шага от сообщения до фотографий.</p>
       <ol class="steps">
         <li><b>Пишете мне</b><span>Расскажите мне, какую съёмку вы хотите.</span></li>
-        <li><b>Готовимся</b><span>вместе продумаем идею, я помогу подобрать локацию и определимся с датой.</span></li>
+        <li><b>Готовимся</b><span>вместе продумаем идею, я помогу подобрать локацию, образ и определимся с датой.</span></li>
         <li><b>Съёмка</b><span>Час съёмки пролетает незаметно. В лёгкой и непринуждённой атмосфере.</span></li>
         <li><b>Получаете фото</b><span>Обработанные снимки через 14 дней, а первые 6 кадров с камеры в течение 24 часов.</span></li>
       </ol>
@@ -172,7 +177,7 @@
     </section>
   </main>
 
-  <footer>Юля Краш, семейный фотограф, Казань</footer>
+  <footer>Юля Краш, фотограф, Казань</footer>
 </div>
 
 <div class="bar">
@@ -180,5 +185,26 @@
   <a href="https://vk.ru/yulja.krash" target="_blank" rel="noopener">ВКонтакте</a>
   <a href="https://wa.me/79172335488" target="_blank" rel="noopener">WhatsApp</a>
 </div>
+
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+
 </body>
 </html>

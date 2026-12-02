@@ -14,16 +14,21 @@
 <div class="wrap">
   <header>
     <a class="logo" href="index.html">Юля Краш</a>
-    <nav aria-label="Разделы">
+
+    <button class="menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
       <a href="index.html#sessions">Съёмки</a>
       <a href="index.html#pricing">Стоимость</a>
-      <a href="index.html#process">Как проходит</a>
-      <a href="portfolio.html" aria-current="page">Портфолио</a>
+      <a href="portfolio.html">Портфолио</a>
       <a href="reviews.html">Отзывы</a>
       <a href="faq.html">Вопросы</a>
       <a href="index.html#contact">Контакты</a>
     </nav>
-  </header>
+</header>
 
   <main>
     <div class="page-head">
@@ -176,5 +181,27 @@
   });
 })();
 </script>
+
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+  document.addEventListener('click', function (e) {
+    if (!nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+
+
 </body>
 </html>
